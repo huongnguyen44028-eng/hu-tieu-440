@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HỦ TIẾU 440 - Menu Trực Tuyến & QR Code</title>
+  <meta name="description" content="Thực đơn HỦ TIẾU 440 - 440 Bình Quới, P. 28, Q. Bình Thạnh, TP-HCM. Hủ tiếu mì, Bánh canh, Nui hầm xương gia truyền." />
+  <meta name="theme-color" content="#121212" />
+
+  <!-- Google Fonts: Montserrat & Be Vietnam Pro sang trọng, chuẩn nhận diện bảng hiệu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Bảng màu chuẩn theo bảng hiệu: Vàng chanh tươi & Đen tuyền sang trọng */
+      --sign-yellow: #ffe600;        /* Vàng chanh rực rỡ từ bảng hiệu */
+      --sign-yellow-light: #fff899;
+      --sign-yellow-dark: #e6ce00;
+      --sign-yellow-dim: rgba(255, 230, 0, 0.14);
+      --sign-yellow-border: rgba(255, 230, 0, 0.4);
+
+      --bg-black: #0c0d10;           /* Nền đen tuyền sang trọng */
+      --card-black: #16181f;         /* Thẻ nền đen xám */
+      --card-hover: #1f222b;
+      --surface-black: #111217;
+
+      --text-white: #ffffff;
+      --text-sub: #cbd5e1;
+      --text-dim: #94a3b8;
+
+      --border-subtle: #262933;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-gold: 0 6px 24px rgba(255, 230, 0, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      line-height: 1.5;
+      padding-bottom: 100px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(rgba(255, 230, 0, 0.04) 1px, transparent 1px),
+        radial-gradient(rgba(255, 230, 0, 0.04) 1px, var(--bg-black) 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .app-container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* TOP BAR STICKY */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12, 13, 16, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid var(--border-subtle);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+    }
+    .top-bar.scrolled {
+      border-bottom-color: var(--sign-yellow);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--sign-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000000;
+      font-size: 1.35rem;
+      font-weight: 900;
+      box-shadow: 0 2px 10px rgba(255, 230, 0, 0.35);
+    }
+    .brand-titles h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: var(--sign-yellow);
+      line-height: 1;
+      text-shadow: 0 0 10px rgba(255, 230, 0, 0.4);
+    }
+    .brand-titles p {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      font-weight: 600;
+      margin-top: 2px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Language Switch Button */
+    .btn-lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #181a22;
+      border: 1.5px solid var(--sign-yellow-border);
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--sign-yellow);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-lang:hover {
+      background: var(--sign-yellow);
+      color: #000000;
+      box-shadow: var(--shadow-gold);
+    }
+    .btn-lang:active {
+      transform: scale(0.94);
+    }
+
+    /* HERO CARD (PHỐI MÀU NHƯ BẢNG HIỆU THẬT) */
+    .hero-signboard {
+      background: linear-gradient(175deg, #181a22 0%, #101217 100%);
+      border: 2px solid var(--sign-yellow);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      margin: 18px 0 20px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-signboard::before {
+      content: "";
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(255, 230, 0, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Biển hiệu dạng chữ đen viền trắng nổi bật như thực tế */
+    .signboard-marquee {
+      background: var(--sign-yellow);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.15);
+    }
+    .marquee-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #0c0d10;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      text-shadow: 
+        -1.5px -1.5px 0 #ffffff,
+         1.5px -1.5px 0 #ffffff,
+        -1.5px  1.5px 0 #ffffff,
+         1.5px  1.5px 0 #ffffff,
+         0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+    .marquee-sub {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Real food banner gallery (3 món trên bảng hiệu) */
+    .sign-gallery-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .gallery-thumb-wrap {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border: 1.5px solid var(--border-subtle);
+      background: #111;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+    .gallery-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .gallery-thumb-wrap:hover img {
+      transform: scale(1.1);
+    }
+    .gallery-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+      padding: 10px 4px 3px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--sign-yellow);
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    /* Meta Info List */
+    .info-box-grid {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .info-icon {
+      font-size: 1.1rem;
+      color: var(--sign-yellow);
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+    .info-text strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--sign-yellow);
+      font-weight: 800;
+      margin-bottom: 1px;
+    }
+    .info-text span, .info-text a {
+      color: var(--text-white);
+      text-decoration: none;
+    }
+    .info-text a:hover {
+      color: var(--sign-yellow);
+      text-decoration: underline;
+    }
+
+    /* Alert Banner (Không có app, đặt trực tiếp) */
+    .app-notice-card {
+      background: linear-gradient(135deg, rgba(255, 230, 0, 0.12) 0%, rgba(255, 230, 0, 0.04) 100%);
+      border: 1.5px solid var(--sign-yellow-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .shipper-avatar-wrap {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shipper-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+    }
+    .notice-p {
+      font-size: 0.84rem;
+      color: var(--sign-yellow-light);
+      line-height: 1.4;
+    }
+    .notice-p strong {
+      color: var(--sign-yellow);
+    }
+
+    /* Hotline Buttons Row */
+    .hotline-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+    .btn-hero.call {
+      background: var(--sign-yellow);
+      color: #000000;
+      box-shadow: var(--shadow-gold);
+    }
+    .btn-hero.call:hover {
+      background: var(--sign-yellow-light);
+      transform: translateY(-2px);
+    }
+    .btn-hero.zalo {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    }
+    .btn-hero.zalo:hover {
+      background: #0369a1;
+      transform: translateY(-2px);
+    }
+
+    /* CUSTOMER PREFERENCES CHIPS */
+    .pref-container {
+      background: var(--surface-black);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+    .pref-header {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--sign-yellow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pref-chips-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pref-chip {
+      background: #1c1f28;
+      border: 1px solid #323746;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pref-chip b {
+      color: var(--sign-yellow);
+    }
+
+    /* STICKY SEARCH & CATEGORY FILTER */
+    .filter-wrapper {
+      position: sticky;
+      top: 64px;
+      z-index: 90;
+      background: rgba(12, 13, 16, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 0 12px;
+      margin-bottom: 10px;
+    }
+
+    .search-bar-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .search-icon-pos {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+    .search-input-field {
+      width: 100%;
+      padding: 11px 16px 11px 42px;
+      background: #181a22;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: #ffffff;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .search-input-field:focus {
+      border-color: var(--sign-yellow);
+      box-shadow: 0 0 0 3px rgba(255, 230, 0, 0.15);
+      background: #1e212c;
+    }
+    .search-clear-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #333a4a;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      color: #ffffff;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Category Pill Tabs */
+    .cat-tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 2px;
+    }
+    .cat-tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .cat-pill-btn {
+      flex-shrink: 0;
+      background: #181a22;
+      border: 1.5px solid var(--border-subtle);
+      padding: 7px 15px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cat-pill-btn.active {
+      background: var(--sign-yellow);
+      border-color: var(--sign-yellow);
+      color: #000000;
+      box-shadow: var(--shadow-gold);
+    }
+    .cat-pill-btn:hover:not(.active) {
+      border-color: var(--sign-yellow-border);
+      color: var(--sign-yellow);
+    }
+
+    /* SECTION TITLE */
+    .menu-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 20px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border-subtle);
+    }
+    .menu-section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-counter-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--sign-yellow);
+      background: var(--sign-yellow-dim);
+      padding: 2px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--sign-yellow-border);
+    }
+
+    /* DISH CARDS WITH REAL FOOD IMAGERY (HÌNH CHỤP THẬT BẮT MẮT) */
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 580px) {
+      .dishes-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .dish-card-luxury {
+      background: var(--card-black);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+    .dish-card-luxury:hover {
+      transform: translateY(-2px);
+      border-color: var(--sign-yellow);
+      background: var(--card-hover);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Khung ảnh món ăn chụp thật */
+    .dish-photo-box {
+      width: 84px;
+      height: 84px;
+      border-radius: 14px;
+      background: #111;
+      border: 1.5px solid var(--border-subtle);
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    .dish-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .dish-card-luxury:hover .dish-photo-box img {
+      transform: scale(1.12);
+    }
+
+    .dish-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .dish-heading {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .dish-description {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    /* Bottom row: Price & Tag */
+    .dish-meta-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dish-price-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--sign-yellow);
+      letter-spacing: -0.3px;
+      text-shadow: 0 0 10px rgba(255, 230, 0, 0.3);
+    }
+    .dish-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #232733;
+      color: var(--text-sub);
+    }
+    .dish-chip.vip {
+      background: var(--sign-yellow-dim);
+      color: var(--sign-yellow);
+      border: 1px solid var(--sign-yellow-border);
+    }
+
+    /* EMPTY STATE */
+    .empty-box {
+      text-align: center;
+      padding: 40px 16px;
+      background: #151820;
+      border-radius: 16px;
+      border: 1px dashed var(--border-subtle);
+      display: none;
+      margin-top: 10px;
+    }
+    .empty-symbol {
+      font-size: 2.8rem;
+      margin-bottom: 8px;
+    }
+    .empty-note {
+      color: var(--text-dim);
+      font-size: 0.92rem;
+    }
+
+    /* GOOGLE 5-STAR REVIEW CARD */
+    .google-rating-card {
+      background: linear-gradient(150deg, #181a22 0%, #101217 100%);
+      border: 2px solid var(--sign-yellow);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      margin: 32px 0 10px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .google-rating-card::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180px;
+      height: 90px;
+      background: radial-gradient(circle, rgba(255, 230, 0, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .stars-flex {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 1.6rem;
+    }
+    .star-anim {
+      display: inline-block;
+      filter: drop-shadow(0 2px 8px rgba(255, 230, 0, 0.6));
+      animation: starPop 2s infinite ease-in-out;
+    }
+    .star-anim:nth-child(2) { animation-delay: 0.15s; }
+    .star-anim:nth-child(3) { animation-delay: 0.3s; }
+    .star-anim:nth-child(4) { animation-delay: 0.45s; }
+    .star-anim:nth-child(5) { animation-delay: 0.6s; }
+    @keyframes starPop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18) rotate(3deg); }
+    }
+    .rating-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .rating-paragraph {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+      max-width: 480px;
+      margin: 0 auto 18px;
+    }
+    .btn-google-rate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(255, 255, 255, 0.2);
+      transition: all 0.25s ease;
+    }
+    .btn-google-rate:hover {
+      background: var(--sign-yellow);
+      color: #000000;
+      box-shadow: var(--shadow-gold);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 24px 16px;
+      color: var(--text-dim);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+    footer .shop-brand-bold {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--sign-yellow);
+      margin-bottom: 4px;
+    }
+
+    /* STICKY BOTTOM ACTION BAR */
+    .bottom-call-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(12, 13, 16, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1.5px solid var(--border-subtle);
+      padding: 10px 16px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.7);
+    }
+    .bottom-call-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .bottom-call-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--sign-yellow);
+    }
+    .bottom-call-hours {
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+    .bottom-call-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-quick-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      background: var(--sign-yellow);
+      color: #000000;
+      box-shadow: var(--shadow-gold);
+      transition: all 0.2s ease;
+    }
+    .btn-quick-call:hover {
+      background: var(--sign-yellow-light);
+    }
+    .btn-quick-zalo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      background: #0284c7;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Bar -->
+  <header class="top-bar" id="topBar">
+    <div class="brand-group">
+      <div class="brand-icon">🍜</div>
+      <div class="brand-titles">
+        <h1>HỦ TIẾU 440</h1>
+        <p data-i18n="tag_subtitle">440 Bình Quới • P. 28 • Bình Thạnh</p>
+      </div>
+    </div>
+
+    <!-- Đổi Ngôn Ngữ Việt / Anh -->
+    <button class="btn-lang" id="btnLang" onclick="toggleLanguage()" aria-label="Đổi ngôn ngữ">
+      <span id="langFlag">🇬🇧</span>
+      <span id="langLabel">English</span>
+    </button>
+  </header>
+
+  <div class="app-container">
+
+    <!-- HERO SECTION (PHỐI MÀU & CHỮ NHƯ BẢNG HIỆU THỰC TẾ) -->
+    <section class="hero-signboard">
+      
+      <!-- Bảng hiệu Vàng Chanh & Chữ Đen Viền Trắng Đậm -->
+      <div class="signboard-marquee">
+        <h2 class="marquee-title">HỦ TIẾU MÌ • BÁNH CANH • NUI</h2>
+        <p class="marquee-sub" data-i18n="marquee_sub">HỦ TIẾU 440 — THƠM NGON TRỌN VỊ</p>
+      </div>
+
+      <!-- 3 Ảnh chụp thật của món trên bảng hiệu -->
+      <div class="sign-gallery-row">
+        <div class="gallery-thumb-wrap">
+          <img src="assets/dish_hutieu.jpg" alt="Hủ Tiếu Mì Thật" loading="lazy" />
+          <div class="gallery-label" data-i18n="lbl_dish1">HỦ TIẾU MÌ</div>
+        </div>
+        <div class="gallery-thumb-wrap">
+          <img src="assets/dish_nui.jpg" alt="Nui Giò Heo Thật" loading="lazy" />
+          <div class="gallery-label" data-i18n="lbl_dish2">NUI SÚP</div>
+        </div>
+        <div class="gallery-thumb-wrap">
+          <img src="assets/dish_banhcanh.jpg" alt="Bánh Canh Giò Heo Thật" loading="lazy" />
+          <div class="gallery-label" data-i18n="lbl_dish3">BÁNH CANH</div>
+        </div>
+      </div>
+
+      <!-- Thông tin liên hệ chuẩn từ bảng hiệu -->
+      <div class="info-box-grid">
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <strong data-i18n="lbl_address">Địa Chỉ Quán</strong>
+            <span data-i18n="val_address">440 Bình Quới, Phường 28, Quận Bình Thạnh, TP. Hồ Chí Minh</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-icon">🕒</div>
+          <div class="info-text">
+            <strong data-i18n="lbl_hours">Giờ Mở Cửa</strong>
+            <span data-i18n="val_hours">Mở cửa từ 11h00 trưa hàng ngày</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <strong data-i18n="lbl_phone">Giao Hàng Tận Nơi & Zalo</strong>
+            <span>
+              <a href="tel:0909086798">090 908 6798</a> • <a href="tel:0934048031">093 404 8031</a>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cảnh báo không có app - đặt trực tiếp -->
+      <div class="app-notice-card">
+        <div class="shipper-avatar-wrap">
+          <img src="assets/shipper_440.png" alt="Shipper Hủ Tiếu 440 Ship Hỏa Tốc" class="shipper-avatar-img" />
+        </div>
+        <p class="notice-p" data-i18n="alert_apps">
+          <b>Lưu ý giao hàng:</b> Quán <strong>không có app</strong> trên ShopeeFood, GrabFood, BeFood. Quý khách vui lòng đặt trực tiếp hoặc gọi / Zalo: <strong>090 908 6798</strong>.
+        </p>
+      </div>
+
+      <!-- Quick Contact Buttons -->
+      <div class="hotline-buttons">
+        <a href="tel:0909086798" class="btn-hero call">
+          <span>📞</span>
+          <span data-i18n="btn_call_now">Gọi: 090 908 6798</span>
+        </a>
+        <a href="https://zalo.me/0909086798" target="_blank" rel="noopener noreferrer" class="btn-hero zalo">
+          <span>💬</span>
+          <span data-i18n="btn_zalo_chat">Nhắn Zalo</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- TÙY CHỌN PHỤC VỤ (LƯU Ý THỰC KHÁCH) -->
+    <div class="pref-container">
+      <div class="pref-header">
+        <span>🥢</span>
+        <span data-i18n="pref_heading">Tùy chọn phục vụ theo ý thích thực khách:</span>
+      </div>
+      <div class="pref-chips-list">
+        <div class="pref-chip"><span>🍲</span> <span data-i18n="pref_soup_dry">Có <b>Nước</b> và <b>Khô</b></span></div>
+        <div class="pref-chip"><span>🥢</span> <span data-i18n="pref_noodles"><b>Mì tươi</b> hoặc <b>Mì gói</b></span></div>
+        <div class="pref-chip"><span>🌿</span> <span data-i18n="pref_veggies"><b>Rau trụng</b> hoặc <b>Rau sống</b></span></div>
+        <div class="pref-chip"><span>🥡</span> <span data-i18n="pref_takeaway">Có dụng cụ ăn <b>đem đi</b></span></div>
+        <div class="pref-chip"><span>🧊</span> <span data-i18n="pref_icetea">Phục vụ <b>Nước trà đá</b></span></div>
+      </div>
+    </div>
+
+    <!-- STICKY SEARCH & CATEGORY FILTER -->
+    <div class="filter-wrapper">
+      <div class="search-bar-wrap">
+        <span class="search-icon-pos">🔍</span>
+        <input 
+          type="text" 
+          id="searchInput" 
+          class="search-input-field" 
+          placeholder="Tìm món hủ tiếu, mì, bánh canh, nui..." 
+          data-i18n-placeholder="search_placeholder"
+          oninput="handleSearch()"
+        />
+        <button class="search-clear-btn" id="searchClear" onclick="clearSearch()">✕</button>
+      </div>
+
+      <div class="cat-tabs-scroll" id="catScroll">
+        <button class="cat-pill-btn active" onclick="filterCategory('all', this)" data-cat="all">
+          <span>✨</span> <span data-i18n="cat_all">Tất cả</span>
+        </button>
+        <button class="cat-pill-btn" onclick="filterCategory('hutieu', this)" data-cat="hutieu">
+          <span>🍜</span> <span data-i18n="cat_hutieu">Hủ Tiếu</span>
+        </button>
+        <button class="cat-pill-btn" onclick="filterCategory('mi', this)" data-cat="mi">
+          <span>🥢</span> <span data-i18n="cat_mi">Hủ Tiếu Mì</span>
+        </button>
+        <button class="cat-pill-btn" onclick="filterCategory('banhcanh', this)" data-cat="banhcanh">
+          <span>🍲</span> <span data-i18n="cat_banhcanh">Bánh Canh</span>
+        </button>
+        <button class="cat-pill-btn" onclick="filterCategory('nui', this)" data-cat="nui">
+          <span>🥄</span> <span data-i18n="cat_nui">Nui</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN MENU LIST -->
+    <main id="menuContainer">
+      <!-- Rendered via JavaScript -->
+    </main>
+
+    <!-- Empty Search State -->
+    <div class="empty-box" id="emptyState">
+      <div class="empty-symbol">🍜🔍</div>
+      <p class="empty-note" data-i18n="msg_empty">Không tìm thấy món ăn phù hợp. Bạn thử tìm từ khóa khác nhé!</p>
+    </div>
+
+    <!-- GOOGLE REVIEW 5-STAR SECTION -->
+    <section class="google-rating-card">
+      <div class="stars-flex">
+        <span class="star-anim">⭐</span>
+        <span class="star-anim">⭐</span>
+        <span class="star-anim">⭐</span>
+        <span class="star-anim">⭐</span>
+        <span class="star-anim">⭐</span>
+      </div>
+      <h3 class="rating-heading" data-i18n="review_title">Bạn Thấy Món Ăn Hôm Nay Thế Nào?</h3>
+      <p class="rating-paragraph" data-i18n="review_desc">Mỗi đánh giá 5 sao kèm hình ảnh của bạn trên Google là niềm động lực vô cùng to lớn để HỦ TIẾU 440 ngày càng hoàn thiện và phục vụ quý khách chu đáo hơn!</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=H%E1%BB%A7+Ti%E1%BA%BFu+440+B%C3%ACnh+Qu%E1%BB%9Bi" target="_blank" rel="noopener noreferrer" class="btn-google-rate">
+        <svg viewBox="0 0 24 24" width="20" height="20">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+        </svg>
+        <span data-i18n="btn_google_review">Đánh Giá 5 Sao Trên Google Maps</span>
+      </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p class="shop-brand-bold">HỦ TIẾU 440</p>
+      <p data-i18n="footer_addr">440 Bình Quới, Phường 28, Quận Bình Thạnh, TP. Hồ Chí Minh</p>
+      <p style="margin-top: 6px;">Hotline: 090 908 6798 • 093 404 8031 • Mở cửa từ 11:00 trưa</p>
+    </footer>
+
+  </div>
+
+  <!-- FIXED BOTTOM ACTION BAR -->
+  <aside class="bottom-call-bar">
+    <div class="bottom-call-inner">
+      <div>
+        <div class="bottom-call-title">HỦ TIẾU 440</div>
+        <div class="bottom-call-hours" data-i18n="val_hours">Mở cửa từ 11h00 trưa</div>
+      </div>
+      <div class="bottom-call-actions">
+        <a href="https://zalo.me/0909086798" target="_blank" rel="noopener noreferrer" class="btn-quick-zalo">
+          <span>💬</span> <span>Zalo</span>
+        </a>
+        <a href="tel:0909086798" class="btn-quick-call">
+          <span>📞</span> <span data-i18n="btn_call">Gọi ngay</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- JAVASCRIPT: DATA, REAL PHOTOS, I18N -->
+  <script>
+    /* =========================================================================
+       1. DANH SÁCH MÓN ĂN VỚI ẢNH CHỤP THỰC TẾ & GIÁ TIỀN CHUẨN XÁC
+       ========================================================================= */
+    const MENU_ITEMS = [
+      // --- HỦ TIẾU ---
+      {
+        id: "ht_thit",
+        cat: "hutieu",
+        price: "25.000",
+        img: "assets/dish_hutieu.jpg",
+        vi: { name: "Hủ tiếu thịt", desc: "Thịt nạc mềm ngọt hoặc nạc mỡ thơm bùi, nước dùng hầm xương ngọt thanh", badge: "Nước / Khô" },
+        en: { name: "Pork Hu Tieu", desc: "Tender sliced pork in slow-simmered savory bone broth", badge: "Soup / Dry" }
+      },
+      {
+        id: "ht_bovien",
+        cat: "hutieu",
+        price: "30.000",
+        img: "assets/dish_hutieu.jpg",
+        vi: { name: "Hủ tiếu bò viên", desc: "Bò viên giòn sần sật thơm mùi tiêu tỏi, chấm tương đen tương ớt đậm đà", badge: "Bò viên giòn" },
+        en: { name: "Beef Ball Hu Tieu", desc: "Crunchy beef meatballs served with rich dipping bean sauces", badge: "Beef Balls" }
+      },
+      {
+        id: "ht_xuong",
+        cat: "hutieu",
+        price: "35.000",
+        img: "assets/dish_hutieu.jpg",
+        vi: { name: "Hủ tiếu xương heo", desc: "Khúc xương heo ninh mềm rục nhiều thịt, tủy béo ngậy ngọt nước tự nhiên", badge: "Xương hầm" },
+        en: { name: "Pork Bone Hu Tieu", desc: "Simmered tender pork bone rich in marrow and natural broth sweetness", badge: "Pork Bone" }
+      },
+      {
+        id: "ht_gio",
+        cat: "hutieu",
+        price: "35.000",
+        img: "assets/dish_banhcanh.jpg",
+        vi: { name: "Hủ tiếu giò heo", desc: "Khoanh giò luộc vừa tới, da giòn sần sật, thịt béo ngậy thơm ngon", badge: "Nạc / Gân" },
+        en: { name: "Pork Knuckle Hu Tieu", desc: "Succulent pork knuckle with chewy gelatinous skin and tender meat", badge: "Lean / Tendon" }
+      },
+      {
+        id: "ht_mong",
+        cat: "hutieu",
+        price: "35.000",
+        img: "assets/dish_banhcanh.jpg",
+        vi: { name: "Hủ tiếu móng heo", desc: "Móng heo làm sạch kỹ, ninh mềm dẻo, giàu collagen sần sật đã miệng", badge: "Móng dẻo" },
+        en: { name: "Pork Trotter Hu Tieu", desc: "Tender pork trotters packed with rich gelatinous collagen texture", badge: "Collagen Rich" }
+      },
+      {
+        id: "ht_thapcam",
+        cat: "hutieu",
+        price: "40.000",
+        highlight: true,
+        img: "assets/dish_hutieu.jpg",
+        vi: { name: "Hủ tiếu thập cẩm lớn", desc: "Tô đặc biệt đầy ắp trọn vị: thịt nạc, bò viên, khoanh giò, xương hầm", badge: "Đặc Biệt VIP" },
+        en: { name: "Special Combination Hu Tieu (Large)", desc: "Deluxe loaded bowl with pork slices, meatballs, knuckle & bone", badge: "Chef's Special" }
+      },
+
+      // --- HỦ TIẾU MÌ ---
+      {
+        id: "mi_thit",
+        cat: "mi",
+        price: "25.000",
+        img: "assets/dish_hutieumi.jpg",
+        vi: { name: "Hủ tiếu mì thịt", desc: "Hòa quyện giữa sợi hủ tiếu dai và mì sợi trứng vàng óng thơm ngon", badge: "Mì tươi / Mì gói" },
+        en: { name: "Pork Hu Tieu & Egg Noodle", desc: "Chewy rice noodles & springy golden egg noodles with pork slices", badge: "Fresh Egg Noodles" }
+      },
+      {
+        id: "mi_xuong",
+        cat: "mi",
+        price: "35.000",
+        img: "assets/dish_hutieumi.jpg",
+        vi: { name: "Hủ tiếu mì xương heo", desc: "Mì tươi thơm ngậy ăn kèm khúc xương heo hầm mềm ngọt thịt", badge: "Nước súp ngọt" },
+        en: { name: "Pork Bone Egg Noodle", desc: "Fresh yellow noodles paired with tender simmered pork bone", badge: "Pork Bone" }
+      },
+      {
+        id: "mi_gio",
+        cat: "mi",
+        price: "35.000",
+        img: "assets/dish_banhcanh.jpg",
+        vi: { name: "Hủ tiếu mì giò", desc: "Khoanh giò heo ú nụ béo thơm cùng sợi mì dai vàng óng ả", badge: "Nạc / Gân" },
+        en: { name: "Pork Knuckle Egg Noodle", desc: "Hearty pork knuckle served over springy golden egg noodles", badge: "Pork Knuckle" }
+      },
+      {
+        id: "mi_bovien",
+        cat: "mi",
+        price: "30.000",
+        img: "assets/dish_hutieumi.jpg",
+        vi: { name: "Hủ tiếu mì bò viên", desc: "Bò viên giòn sần sật rắc hành tiêu tóp mỡ, nước lèo thanh ngọt", badge: "Bò viên giòn" },
+        en: { name: "Beef Ball Egg Noodle", desc: "Savory beef meatballs on top of delicate egg & rice noodles", badge: "Beef Meatballs" }
+      },
+      {
+        id: "mi_thapcam",
+        cat: "mi",
+        price: "40.000",
+        highlight: true,
+        img: "assets/dish_hutieumi.jpg",
+        vi: { name: "Hủ tiếu mì thập cẩm lớn", desc: "Tô mì lớn ngập tràn topping thịt, giò, bò viên thơm nức mũi", badge: "Đặc Biệt VIP" },
+        en: { name: "Special Combination Egg Noodle (Large)", desc: "Loaded feast with egg noodles, pork, beef balls and knuckles", badge: "Chef's Special" }
+      },
+
+      // --- BÁNH CANH ---
+      {
+        id: "bc_thit",
+        cat: "banhcanh",
+        price: "25.000",
+        img: "assets/dish_banhcanh.jpg",
+        vi: { name: "Bánh canh thịt", desc: "Cọng bánh canh bột gạo dẻo mềm, nước lèo trong vắt ngọt béo", badge: "Dẻo mềm" },
+        en: { name: "Pork Thick Tapioca Noodle", desc: "Chewy thick rice & tapioca noodles in piping hot savory broth", badge: "Chewy Texture" }
+      },
+      {
+        id: "bc_xuong",
+        cat: "banhcanh",
+        price: "35.000",
+        img: "assets/dish_banhcanh.jpg",
+        vi: { name: "Bánh canh xương heo", desc: "Xương hầm mềm rục ngập trong tô bánh canh nghi ngút khói", badge: "Xương ngọt" },
+        en: { name: "Pork Bone Thick Noodle", desc: "Tender bone marrow broth with wholesome chewy thick noodles", badge: "Pork Bone" }
+      },
+      {
+        id: "bc_gio",
+        cat: "banhcanh",
+        price: "35.000",
+        img: "assets/dish_banhcanh.jpg",
+        vi: { name: "Bánh canh giò heo", desc: "Khoanh giò luộc da giòn sần sật, thơm ngậy ấm lòng", badge: "Nạc / Gân" },
+        en: { name: "Pork Knuckle Thick Noodle", desc: "Succulent braised knuckle floating in rich steaming thick soup", badge: "Pork Knuckle" }
+      },
+      {
+        id: "bc_bovien",
+        cat: "banhcanh",
+        price: "35.000",
+        img: "assets/dish_banhcanh.jpg",
+        vi: { name: "Bánh canh bò viên", desc: "Bò viên gân giòn rụm kết hợp sợi bánh canh dẻo dai khó cưỡng", badge: "Bò viên giòn" },
+        en: { name: "Beef Ball Thick Noodle", desc: "Fragrant beef meatballs served with smooth thick rice noodles", badge: "Beef Balls" }
+      },
+      {
+        id: "bc_thapcam",
+        cat: "banhcanh",
+        price: "40.000",
+        highlight: true,
+        img: "assets/dish_banhcanh.jpg",
+        vi: { name: "Bánh canh thập cẩm", desc: "Tô bánh canh thượng hạng đầy ắp giò, xương, thịt nạc, bò viên", badge: "Đặc Biệt VIP" },
+        en: { name: "Combination Thick Tapioca Noodle", desc: "Grand bowl loaded with pork slices, knuckles, bone & meatballs", badge: "Chef's Special" }
+      },
+
+      // --- NUI ---
+      {
+        id: "nui_thit",
+        cat: "nui",
+        price: "25.000",
+        img: "assets/dish_nui.jpg",
+        vi: { name: "Nui thịt", desc: "Nui luộc vừa tới dẻo thơm, nước súp ngọt ngào thanh đạm dễ ăn", badge: "Dễ ăn" },
+        en: { name: "Pork Macaroni Soup", desc: "Tender macaroni pasta in gentle savory broth with lean pork", badge: "Comfort Soup" }
+      },
+      {
+        id: "nui_gio",
+        cat: "nui",
+        price: "35.000",
+        img: "assets/dish_nui.jpg",
+        vi: { name: "Nui giò heo", desc: "Khoanh giò heo béo bùi ăn kèm nui súp thơm lừng tiêu ngò", badge: "Nạc / Gân" },
+        en: { name: "Pork Knuckle Macaroni", desc: "Hearty pork knuckle served with delicate tender macaroni pasta", badge: "Pork Knuckle" }
+      },
+      {
+        id: "nui_xuong",
+        cat: "nui",
+        price: "35.000",
+        img: "assets/dish_nui.jpg",
+        vi: { name: "Nui xương", desc: "Sườn xương heo hầm mềm ngọt tự nhiên, nước dùng bổ dưỡng", badge: "Xương hầm" },
+        en: { name: "Pork Bone Macaroni", desc: "Nutritious slow-cooked bone broth macaroni with tender meat", badge: "Pork Bone" }
+      },
+      {
+        id: "nui_bovien",
+        cat: "nui",
+        price: "30.000",
+        img: "assets/dish_nui.jpg",
+        vi: { name: "Nui bò viên", desc: "Bò viên giòn dai thơm nức cùng những hạt nui vàng óng", badge: "Bò viên giòn" },
+        en: { name: "Beef Ball Macaroni", desc: "Savory beef meatballs swimming in clear comforting macaroni soup", badge: "Beef Balls" }
+      },
+      {
+        id: "nui_thapcam",
+        cat: "nui",
+        price: "40.000",
+        highlight: true,
+        img: "assets/dish_nui.jpg",
+        vi: { name: "Nui Thập cẩm", desc: "Tô nui màu sắc vui tươi đầy đặn thịt, bò viên, hành phi thơm lừng", badge: "Đặc Biệt" },
+        en: { name: "Combination Macaroni Soup", desc: "Colorful macaroni loaded with sliced pork, meatballs & scallions", badge: "Special" }
+      }
+    ];
+
+    /* =========================================================================
+       2. BẢN DỊCH SONG NGỮ VIỆT / ANH (ĐÃ LOẠI BỎ TỪ QUÁN ĂN VIỆT NAM)
+       ========================================================================= */
+    const I18N = {
+      vi: {
+        lang_flag: "🇬🇧",
+        lang_label: "English",
+        tag_subtitle: "440 Bình Quới • P. 28 • Bình Thạnh",
+        marquee_sub: "HỦ TIẾU 440 — THƠM NGON TRỌN VỊ",
+        lbl_dish1: "HỦ TIẾU MÌ",
+        lbl_dish2: "NUI SÚP",
+        lbl_dish3: "BÁNH CANH",
+        lbl_address: "Địa Chỉ Quán",
+        val_address: "440 Bình Quới, Phường 28, Quận Bình Thạnh, TP. Hồ Chí Minh",
+        lbl_hours: "Giờ Mở Cửa",
+        val_hours: "Mở cửa từ 11h00 trưa hàng ngày",
+        lbl_phone: "Giao Hàng Tận Nơi & Zalo",
+        alert_apps: "<b>Lưu ý giao hàng:</b> Quán <strong>không có app</strong> trên ShopeeFood, GrabFood, BeFood. Quý khách vui lòng đặt trực tiếp hoặc gọi / Zalo: <strong>090 908 6798</strong>.",
+        btn_call_now: "Gọi: 090 908 6798",
+        btn_zalo_chat: "Nhắn Zalo",
+        pref_heading: "Tùy chọn phục vụ theo ý thích thực khách:",
+        pref_soup_dry: "Có <b>Nước</b> và <b>Khô</b>",
+        pref_noodles: "<b>Mì tươi</b> hoặc <b>Mì gói</b>",
+        pref_veggies: "<b>Rau trụng</b> hoặc <b>Rau sống</b>",
+        pref_takeaway: "Có dụng cụ ăn <b>đem đi</b>",
+        pref_icetea: "Phục vụ <b>Nước trà đá</b>",
+        search_placeholder: "Tìm món hủ tiếu, mì, bánh canh, nui...",
+        cat_all: "Tất cả",
+        cat_hutieu: "Hủ Tiếu",
+        cat_mi: "Hủ Tiếu Mì",
+        cat_banhcanh: "Bánh Canh",
+        cat_nui: "Nui",
+        sec_all: "Thực Đơn Món Ăn",
+        sec_hutieu: "Các Món Hủ Tiếu",
+        sec_mi: "Các Món Hủ Tiếu Mì",
+        sec_banhcanh: "Các Món Bánh Canh",
+        sec_nui: "Các Món Nui",
+        msg_empty: "Không tìm thấy món ăn phù hợp. Bạn thử tìm từ khóa khác nhé!",
+        review_title: "Bạn Thấy Món Ăn Hôm Nay Thế Nào?",
+        review_desc: "Mỗi đánh giá 5 sao kèm hình ảnh của bạn trên Google là niềm động lực vô cùng to lớn để HỦ TIẾU 440 ngày càng hoàn thiện và phục vụ quý khách chu đáo hơn!",
+        btn_google_review: "Đánh Giá 5 Sao Trên Google Maps",
+        btn_call: "Gọi ngay",
+        footer_addr: "440 Bình Quới, Phường 28, Quận Bình Thạnh, TP. Hồ Chí Minh"
+      },
+      en: {
+        lang_flag: "🇻🇳",
+        lang_label: "Tiếng Việt",
+        tag_subtitle: "440 Binh Quoi • Ward 28 • Binh Thanh",
+        marquee_sub: "HU TIEU 440 — DELICIOUS & FLAVORFUL",
+        lbl_dish1: "RICE NOODLES",
+        lbl_dish2: "MACARONI",
+        lbl_dish3: "THICK TAPIOCA",
+        lbl_address: "Address",
+        val_address: "440 Binh Quoi, Ward 28, Binh Thanh District, Ho Chi Minh City",
+        lbl_hours: "Opening Hours",
+        val_hours: "Open daily from 11:00 AM",
+        lbl_phone: "Delivery Hotline & Zalo",
+        alert_apps: "<b>Delivery Notice:</b> We are <strong>not on delivery apps</strong> (ShopeeFood, Grab, Be). Please order directly via Hotline / Zalo: <strong>090 908 6798</strong>.",
+        btn_call_now: "Call: 090 908 6798",
+        btn_zalo_chat: "Zalo Chat",
+        pref_heading: "Customized to your taste:",
+        pref_soup_dry: "Both <b>Soup</b> & <b>Dry</b> styles",
+        pref_noodles: "<b>Fresh egg</b> or <b>Instant noodles</b>",
+        pref_veggies: "<b>Blanched</b> or <b>Fresh herbs</b>",
+        pref_takeaway: "<b>Take-away utensils</b> provided",
+        pref_icetea: "Refreshing <b>Iced Tea</b>",
+        search_placeholder: "Search noodles, pork, beef balls...",
+        cat_all: "All Dishes",
+        cat_hutieu: "Rice Noodles",
+        cat_mi: "Egg Noodles",
+        cat_banhcanh: "Thick Tapioca",
+        cat_nui: "Macaroni",
+        sec_all: "Full Menu — Hu Tieu 440",
+        sec_hutieu: "Rice Noodle Dishes",
+        sec_mi: "Egg Noodle Dishes",
+        sec_banhcanh: "Thick Tapioca Noodles",
+        sec_nui: "Macaroni Dishes",
+        msg_empty: "No dishes found matching your keyword. Please try another search!",
+        review_title: "How Was Your Meal Today?",
+        review_desc: "Your 5-star review and photos on Google Maps mean the world to us! It helps HỦ TIẾU 440 improve and serve you even better!",
+        btn_google_review: "Leave a 5-Star Review on Google",
+        btn_call: "Call Shop",
+        footer_addr: "440 Binh Quoi, Ward 28, Binh Thanh District, Ho Chi Minh City"
+      }
+    };
+
+    let currentLang = localStorage.getItem('hutieu440_lang') || 'vi';
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    /* =========================================================================
+       3. LOGIC CHUYỂN NGÔN NGỮ
+       ========================================================================= */
+    function toggleLanguage() {
+      currentLang = currentLang === 'vi' ? 'en' : 'vi';
+      localStorage.setItem('hutieu440_lang', currentLang);
+      applyLanguage();
+      renderMenu();
+    }
+
+    function applyLanguage() {
+      const texts = I18N[currentLang];
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (texts[key]) el.innerHTML = texts[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (texts[key]) el.setAttribute('placeholder', texts[key]);
+      });
+
+      document.getElementById('langFlag').textContent = texts.lang_flag;
+      document.getElementById('langLabel').textContent = texts.lang_label;
+      document.documentElement.lang = currentLang;
+    }
+
+    /* =========================================================================
+       4. FILTER & SEARCH
+       ========================================================================= */
+    function filterCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-pill-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderMenu();
+    }
+
+    function handleSearch() {
+      const input = document.getElementById('searchInput');
+      searchQuery = input.value.trim().toLowerCase();
+      document.getElementById('searchClear').style.display = searchQuery ? 'flex' : 'none';
+      renderMenu();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      searchQuery = '';
+      document.getElementById('searchClear').style.display = 'none';
+      renderMenu();
+      input.focus();
+    }
+
+    /* =========================================================================
+       5. RENDER MENU RA GIAO DIỆN SANG TRỌNG VỚI ẢNH CHỤP THẬT
+       ========================================================================= */
+    function renderMenu() {
+      const container = document.getElementById('menuContainer');
+      const emptyBox = document.getElementById('emptyState');
+      const texts = I18N[currentLang];
+
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchCat = currentCategory === 'all' || item.cat === currentCategory;
+        if (!matchCat) return false;
+
+        if (!searchQuery) return true;
+        const nameVi = item.vi.name.toLowerCase();
+        const descVi = item.vi.desc.toLowerCase();
+        const nameEn = item.en.name.toLowerCase();
+        const descEn = item.en.desc.toLowerCase();
+        return nameVi.includes(searchQuery) || descVi.includes(searchQuery) || 
+               nameEn.includes(searchQuery) || descEn.includes(searchQuery);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyBox.style.display = 'block';
+        return;
+      }
+      emptyBox.style.display = 'none';
+
+      const secTitleKey = currentCategory === 'all' ? 'sec_all' : `sec_${currentCategory}`;
+      const title = texts[secTitleKey] || texts.sec_all;
+
+      let html = `
+        <div class="menu-section-header">
+          <h3 class="menu-section-title">
+            <span>🥢</span> <span>${title}</span>
+          </h3>
+          <span class="section-counter-badge">${filtered.length} ${currentLang === 'vi' ? 'món' : 'items'}</span>
+        </div>
+        <div class="dishes-grid">
+      `;
+
+      filtered.forEach(item => {
+        const info = item[currentLang];
+        const vipClass = item.highlight ? 'vip' : '';
+
+        html += `
+          <article class="dish-card-luxury" id="${item.id}">
+            <div class="dish-photo-box">
+              <img src="${item.img}" alt="${info.name}" loading="lazy" />
+            </div>
+            <div class="dish-body">
+              <h4 class="dish-heading">${info.name}</h4>
+              <p class="dish-description">${info.desc}</p>
+              <div class="dish-meta-bottom">
+                <span class="dish-price-tag">${item.price} đ</span>
+                <span class="dish-chip ${vipClass}">${info.badge}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    // Scroll Navbar Effect
+    window.addEventListener('scroll', () => {
+      const topBar = document.getElementById('topBar');
+      if (window.scrollY > 20) {
+        topBar.classList.add('scrolled');
+      } else {
+        topBar.classList.remove('scrolled');
+      }
+    });
+
+    // Start App
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLanguage();
+      renderMenu();
+    });
+  </script>
+</body>
+</html>
